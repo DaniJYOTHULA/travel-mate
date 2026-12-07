@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · Destinations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item active">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item"><a href="planner.html">✈️ Planner</a></li>
+            <li class="nav-item"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="nav-item"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- DESTINATIONS SECTION -->
+      <section class="section">
+        <div class="section-header">
+          <h2>🌏 Explore All Destinations</h2>
+          <p>
+            Discover amazing places around the world with real-time Geoapify
+            data
+          </p>
+        </div>
+
+        <div class="destinations-controls">
+          <div class="search-box">
+            <input
+              type="text"
+              id="destSearch"
+              placeholder="🔍 Search destinations..."
+              oninput="filterDestinations()"
+            />
+          </div>
+          <div class="filter-controls">
+            <select id="continentFilter" onchange="filterDestinations()">
+              <option value="all">All Continents</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="North America">North America</option>
+              <option value="South America">South America</option>
+              <option value="Oceania">Oceania</option>
+              <option value="Africa">Africa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="destinations-grid" id="destinationsGrid"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

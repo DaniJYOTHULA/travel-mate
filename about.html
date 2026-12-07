@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item"><a href="planner.html">✈️ Planner</a></li>
+            <li class="nav-item"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="nav-item active"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ABOUT SECTION -->
+      <section class="section">
+        <div class="section-header">
+          <h2>ℹ️ About TravelMate</h2>
+          <p>Powered by 11 Geoapify APIs</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>🚀 Our Mission</h3>
+            <p>
+              TravelMate helps travelers discover and plan their perfect trips
+              using AI and real-time Geoapify APIs.
+            </p>
+            <br />
+            <p>
+              We believe that travel planning should be personalized,
+              transparent, and effortless. Our platform combines powerful
+              location data with intelligent recommendations to create
+              itineraries that match your unique preferences.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>🔑 APIs Integrated</h3>
+            <ul>
+              <li>📍 Geocoding API</li>
+              <li>🔄 Reverse Geocoding</li>
+              <li>🔍 Autocomplete API</li>
+              <li>🏪 Places API</li>
+              <li>🗺️ Map Tiles API</li>
+              <li>🛣️ Routing API</li>
+              <li>📊 Isoline API</li>
+              <li>📐 Route Matrix</li>
+              <li>📍 IP Geolocation</li>
+              <li>🗺️ Map Matching</li>
+              <li>📋 Place Details</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>✨ Features</h3>
+            <ul>
+              <li>✅ AI-powered recommendations</li>
+              <li>✅ Real-time destination search</li>
+              <li>✅ Interactive maps with routing</li>
+              <li>✅ Personalized itineraries</li>
+              <li>✅ Budget optimization</li>
+              <li>✅ 50+ destinations worldwide</li>
+              <li>✅ Customer data management</li>
+              <li>✅ Trip saving & history</li>
+              <li>✅ Mobile responsive design</li>
+              <li>✅ Export data as JSON</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>💡 How It Works</h3>
+            <ol style="padding-left: 1.2rem; line-height: 2">
+              <li>
+                <strong>Search</strong> - Find your dream destination using our
+                search
+              </li>
+              <li>
+                <strong>Customize</strong> - Set your preferences and budget
+              </li>
+              <li>
+                <strong>Generate</strong> - AI creates your personalized
+                itinerary
+              </li>
+              <li><strong>Save</strong> - Store your trip in your dashboard</li>
+              <li>
+                <strong>Explore</strong> - View your route on interactive maps
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

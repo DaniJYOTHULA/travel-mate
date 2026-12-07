@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · Maps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item"><a href="planner.html">✈️ Planner</a></li>
+            <li class="nav-item active"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="nav-item"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MAPS SECTION -->
+      <section class="section">
+        <div class="section-header">
+          <h2>🗺️ Interactive Maps</h2>
+          <p>Explore places with Geoapify map tiles and routing</p>
+        </div>
+
+        <div class="maps-controls">
+          <div class="map-search-box">
+            <input
+              type="text"
+              id="mapSearch"
+              placeholder="Search for a place..."
+              onkeydown="if (event.key === 'Enter') searchPlace();"
+            />
+            <button onclick="searchPlace()">🔍</button>
+          </div>
+          <div class="map-actions">
+            <button onclick="showCurrentLocation()">📍 My Location</button>
+            <button onclick="resetMap()">🔄 Reset</button>
+          </div>
+        </div>
+
+        <div
+          id="fullMapContainer"
+          style="
+            height: 550px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid #eaeaf2;
+            margin-top: 1rem;
+          "
+        >
+          <div id="fullMap" style="width: 100%; height: 100%"></div>
+        </div>
+
+        <div
+          class="map-info"
+          id="mapInfo"
+          style="
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fe;
+            border-radius: 1rem;
+            display: none;
+          "
+        >
+          <h4>📍 Place Info</h4>
+          <p id="placeInfoText">Click on the map to see place details</p>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

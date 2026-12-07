@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item active"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item"><a href="planner.html">✈️ Planner</a></li>
+            <li class="nav-item"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="nav-item"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1>Plan Your <span>Perfect</span> Trip</h1>
+          <p>
+            AI-powered travel companion using Geoapify APIs to create
+            personalized itineraries based on your preferences.
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="btn-primary"
+              onclick="location.href = 'planner.html'"
+            >
+              ✨ Start Planning
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="location.href = 'destinations.html'"
+            >
+              🌏 Explore
+            </button>
+          </div>
+        </div>
+        <div class="hero-stats" id="homeStats">
+          <div class="stat-card">
+            <span class="stat-number" id="statDestinations">50+</span
+            ><span class="stat-label">Destinations</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="statCustomers">0</span
+            ><span class="stat-label">Customers</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="statTrips">0</span
+            ><span class="stat-label">Trips Planned</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED DESTINATIONS -->
+      <div class="section">
+        <div class="section-header">
+          <h2>🌟 Featured Destinations</h2>
+          <p>Handpicked destinations for your next adventure</p>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="section">
+        <div class="section-header">
+          <h2>🚀 How It Works</h2>
+          <p>Three simple steps to your perfect trip</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon">1️⃣</div>
+            <h3>Tell Us Your Preferences</h3>
+            <p>Share your destination, budget, travel style, and interests</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">2️⃣</div>
+            <h3>AI Generates Your Plan</h3>
+            <p>Personalized itinerary with stays, food, and activities</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">3️⃣</div>
+            <h3>Explore & Book</h3>
+            <p>Review your plan on interactive maps and start your journey</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
