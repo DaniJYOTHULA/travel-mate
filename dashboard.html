@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item"><a href="planner.html">✈️ Planner</a></li>
+            <li class="nav-item"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item active">
+              <a href="dashboard.html">📊 Dashboard</a>
+            </li>
+            <li class="nav-item"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- DASHBOARD -->
+      <section class="section">
+        <div class="section-header">
+          <h2>📊 Customer Dashboard</h2>
+          <p>View and manage all customer data and saved trips</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <span class="stat-number" id="dashTotalCustomers">0</span>
+            <span class="stat-label">Total Customers</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="dashTotalTrips">0</span>
+            <span class="stat-label">Total Trips</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="dashTotalDestinations">0</span>
+            <span class="stat-label">Destinations</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="dashAvgBudget">₹0</span>
+            <span class="stat-label">Avg Budget</span>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" data-tab="customers">
+            👤 Customers
+          </button>
+          <button class="tab-btn" data-tab="trips">✈️ Saved Trips</button>
+          <button class="tab-btn" data-tab="analytics">📈 Analytics</button>
+        </div>
+
+        <!-- Customers Tab -->
+        <div class="tab-content active" id="tab-customers">
+          <div class="table-container">
+            <table id="customerTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Trips</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customerTableBody">
+                <tr>
+                  <td
+                    colspan="7"
+                    style="text-align: center; padding: 2rem; color: #6b6b83"
+                  >
+                    No customers yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Trips Tab -->
+        <div class="tab-content" id="tab-trips">
+          <div class="table-container">
+            <table id="tripTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Destination</th>
+                  <th>Duration</th>
+                  <th>Budget</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tripTableBody">
+                <tr>
+                  <td
+                    colspan="7"
+                    style="text-align: center; padding: 2rem; color: #6b6b83"
+                  >
+                    No trips saved yet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div class="tab-content" id="tab-analytics">
+          <div class="analytics-grid">
+            <div class="analytics-card">
+              <h4>🌍 Top Destinations</h4>
+              <ul id="topDestinations"></ul>
+            </div>
+            <div class="analytics-card">
+              <h4>💰 Budget Distribution</h4>
+              <ul id="budgetDistribution"></ul>
+            </div>
+            <div class="analytics-card">
+              <h4>🏠 Stay Preferences</h4>
+              <ul id="stayPreferences"></ul>
+            </div>
+            <div class="analytics-card">
+              <h4>👤 Traveler Types</h4>
+              <ul id="travelerTypes"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Buttons -->
+        <div
+          style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap"
+        >
+          <button class="btn-primary" onclick="exportAllData()">
+            📥 Export All Data (JSON)
+          </button>
+          <button class="btn-secondary" onclick="clearAllData()">
+            🗑️ Clear All Data
+          </button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

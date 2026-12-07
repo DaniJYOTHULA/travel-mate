@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelMate · Trip Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- NAVIGATION -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <span class="logo-icon">🌍</span>
+            <span class="logo-text">TravelMate</span>
+          </div>
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="index.html">🏠 Home</a></li>
+            <li class="nav-item">
+              <a href="destinations.html">🌏 Destinations</a>
+            </li>
+            <li class="nav-item active">
+              <a href="planner.html">✈️ Planner</a>
+            </li>
+            <li class="nav-item"><a href="maps.html">🗺️ Maps</a></li>
+            <li class="nav-item"><a href="dashboard.html">📊 Dashboard</a></li>
+            <li class="nav-item"><a href="about.html">ℹ️ About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <span class="badge" id="customerCount">👤 0 Customers</span>
+          </div>
+          <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- PLANNER SECTION -->
+      <section class="section">
+        <div class="section-header">
+          <h2>✈️ Trip Planner</h2>
+          <p>Get personalized recommendations using Geoapify APIs</p>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="customer-info-form">
+          <h3>👤 Your Details</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input
+                type="email"
+                id="customerEmail"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter your phone number"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Trip Preferences -->
+        <div class="planner-form">
+          <h3>🌍 Trip Preferences</h3>
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2">
+              <label>🔍 Where are you going?</label>
+              <div class="search-container">
+                <input
+                  type="text"
+                  id="plannerSearch"
+                  placeholder="Search for any city, country, or landmark..."
+                  autocomplete="off"
+                />
+                <div id="plannerSearchResults" class="search-results"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📅 Duration</label>
+              <select id="plannerDuration">
+                <option value="3">3 days</option>
+                <option value="4" selected>4 days</option>
+                <option value="5">5 days</option>
+                <option value="7">7 days</option>
+                <option value="10">10 days</option>
+                <option value="14">14 days</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>👤 Travelling with</label>
+              <select id="plannerTraveler">
+                <option value="solo">Solo</option>
+                <option value="couple" selected>Couple</option>
+                <option value="family">Family</option>
+                <option value="friends">Friends</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>💰 Budget</label>
+              <select id="plannerBudget">
+                <option value="budget">Budget</option>
+                <option value="moderate" selected>Moderate</option>
+                <option value="premium">Premium</option>
+                <option value="luxury">Luxury</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>🏠 Stay preference</label>
+              <select id="plannerStay">
+                <option value="homestay" selected>Homestay</option>
+                <option value="hotel">Hotel</option>
+                <option value="hostel">Hostel</option>
+                <option value="guesthouse">Guesthouse</option>
+                <option value="resort">Resort</option>
+                <option value="villa">Villa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>🍛 Food preference</label>
+              <select id="plannerFood">
+                <option value="local" selected>Local food</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="nonveg">Non-vegetarian</option>
+                <option value="street">Street food</option>
+                <option value="fine">Fine dining</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>🚌 Transport</label>
+              <select id="plannerTransport">
+                <option value="drive">Drive</option>
+                <option value="walk" selected>Walk</option>
+                <option value="bike">Bike</option>
+                <option value="public">Public transport</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: span 2">
+              <label>🌿 Interests</label>
+              <div class="interests-grid">
+                <label
+                  ><input type="checkbox" checked value="history" />
+                  History</label
+                >
+                <label
+                  ><input type="checkbox" checked value="culture" />
+                  Culture</label
+                >
+                <label><input type="checkbox" value="nature" /> Nature</label>
+                <label
+                  ><input type="checkbox" value="photography" /> Photo</label
+                >
+                <label><input type="checkbox" value="beach" /> Beach</label>
+                <label
+                  ><input type="checkbox" value="adventure" /> Adventure</label
+                >
+                <label><input type="checkbox" value="foodie" /> Foodie</label>
+                <label
+                  ><input type="checkbox" value="shopping" /> Shopping</label
+                >
+                <label
+                  ><input type="checkbox" value="nightlife" /> Nightlife</label
+                >
+                <label
+                  ><input type="checkbox" value="spiritual" /> Spiritual</label
+                >
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" id="generatePlanBtn">
+            ✨ Generate My Plan
+          </button>
+        </div>
+
+        <!-- Loading -->
+        <div
+          id="plannerLoading"
+          style="display: none; text-align: center; padding: 2rem"
+        >
+          <div class="spinner"></div>
+          <p style="margin-top: 1rem; color: #4a4a62">
+            🌐 Generating your personalized itinerary...
+          </p>
+        </div>
+
+        <!-- Itinerary Results -->
+        <div id="itineraryResults" style="display: none">
+          <!-- STAY -->
+          <div class="section-title">
+            🏠 Stay <span class="tag">personalized</span>
+          </div>
+          <div class="card-grid" id="resultStay"></div>
+
+          <!-- FOOD -->
+          <div class="section-title">
+            🍴 Food <span class="tag">local & authentic</span>
+          </div>
+          <div class="card-grid" id="resultFood"></div>
+
+          <!-- DAY PLANS -->
+          <div class="section-title">
+            📅 Day-by-Day <span class="tag">optimized</span>
+          </div>
+          <div id="resultDayPlans"></div>
+
+          <!-- TRANSPORT -->
+          <div class="section-title">
+            🚍 Transport <span class="tag">real routes</span>
+          </div>
+          <div id="resultTransport"></div>
+
+          <!-- BUDGET -->
+          <div class="section-title">
+            💰 Budget <span class="tag">transparent</span>
+          </div>
+          <div
+            style="
+              background: #f9f9fe;
+              border-radius: 1.5rem;
+              padding: 1rem 1.5rem;
+            "
+          >
+            <div id="resultBudget"></div>
+          </div>
+
+          <!-- MAP -->
+          <div class="section-title">
+            🗺️ Interactive Map <span class="tag">Geoapify</span>
+          </div>
+          <div
+            id="resultMapContainer"
+            style="
+              height: 450px;
+              border-radius: 1.5rem;
+              overflow: hidden;
+              border: 1px solid #eaeaf2;
+            "
+          >
+            <div id="resultMap" style="width: 100%; height: 100%"></div>
+          </div>
+
+          <!-- WHY -->
+          <div
+            style="
+              background: #eeecff;
+              border-radius: 1.5rem;
+              padding: 1rem 1.5rem;
+              margin-top: 1.5rem;
+            "
+          >
+            <div class="flex-between">
+              <p style="font-weight: 700">🧠 Why we recommended this</p>
+              <span
+                id="resultMatch"
+                style="
+                  background: #1a1a2e;
+                  color: white;
+                  padding: 0.2rem 1rem;
+                  border-radius: 60px;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                "
+                >92% match</span
+              >
+            </div>
+            <ul
+              id="resultWhy"
+              style="
+                list-style: none;
+                padding-left: 0;
+                font-size: 0.95rem;
+                margin-top: 0.3rem;
+              "
+            ></ul>
+          </div>
+
+          <!-- Save Trip -->
+          <button
+            class="btn-primary"
+            id="saveTripBtn"
+            style="margin-top: 1.5rem; width: 100%"
+          >
+            💾 Save This Trip
+          </button>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>
+          🌍 TravelMate &copy; 2026 · Built with ❤️ using
+          <a href="https://www.geoapify.com/" target="_blank">Geoapify APIs</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
